@@ -149,10 +149,8 @@ Do **not**:
 - deploy applications
 - install dependencies
 - update dependencies
-- run project setup commands except `taon init`
-- run project initialization commands except `taon init`
 
-Your responsibility normally ends after making the requested production source-code changes inside the appropriate `/src` directories.
+Your responsibility includes implementation, formatting, relevant testing, build verification, and resolving errors introduced by your changes.
 
 ---
  
@@ -186,7 +184,6 @@ Implement the requested task and avoid unrelated cleanup.
 Do not perform additional:
 
 - refactoring unrelated to the task
-- project maintenance
 - dependency maintenance
 - configuration changes
 - publishing
@@ -207,3 +204,57 @@ Unless the user explicitly overrides these rules in the **current prompt**:
 You may inspect the wider Taon workspace, including containers and sibling projects, to understand architecture and existing implementations.
 
 **Read broadly when necessary. Modify narrowly.**
+
+## Taon CLI Permissions
+
+AI agents are encouraged to use the Taon CLI as their primary development tool.
+
+Agents may execute documented Taon CLI commands without requesting additional permission when required to complete the current task.
+
+Allowed operations include:
+
+- Project initialization
+- Local application builds
+- Library builds
+- Local development servers
+- Unit tests
+- Angular integration and component tests
+- Code formatting
+- Linting
+- Project and library linking
+- Translation extraction and updating `.po` files.
+- Translating new and modified user-visible text into all languages
+  supported by the affected project.
+- Updating existing translations when the original text changes.
+- Documentation generation
+- Regeneration of framework-managed files
+- Non-destructive diagnostics
+
+Common commands include:
+
+- `taon init`
+- `taon build`
+- `taon test`
+- `taon spec`
+- `taon prettier`
+- `taon link`
+- `taon lang:extract`
+- `taon docs`
+
+This list is not exhaustive. Consult the official documentation at https://taon.dev for available commands and their intended usage.
+
+Files automatically generated or modified by the Taon CLI are exempt from the manual source-file modification restrictions.
+
+Agents should select the appropriate commands, inspect their output, and resolve problems introduced by their implementation.
+
+Explicit user authorization is still required for:
+
+- Publishing packages
+- Releasing applications or libraries
+- Production deployments
+- Destructive database operations
+- Installing or updating dependencies
+- Encrypting or decrypting environment secrets
+- Destructive Git operations
+
+Do not assume that every documented Taon command is safe merely because it is available through the CLI.

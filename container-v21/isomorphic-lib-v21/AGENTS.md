@@ -6,8 +6,13 @@ cover it.
 
 ## Core rules
 
-- Before starting work on a project, run `taon init` in its root directory to
-  get the latest updates to its `.ai` folder
+- Run `taon init` in the root directory of each affected standalone
+  Taon project before making source-code changes.
+- Run it only once per project during the current task.
+- Do not repeat initialization unless required to resolve a build,
+  configuration, or project initialization issue.
+- After initialization, read the updated `.ai` instructions before
+  proceeding with implementation.
 - Do not install dependencies with `npm install` or `yarn install`; use the
   Taon project workflow.
 - Make application changes in `/src`, preserve Taon patterns and generated
@@ -15,7 +20,6 @@ cover it.
 - Reuse existing classes and helpers. Do not replace Taon conventions with
   conventional Angular, Express, or TypeORM patterns without checking the
   project guidance first.
-- Keep code changes surgical. Do not modify sibling projects.
 
 ## References
 
