@@ -548,7 +548,8 @@ export const IsomorphicLibV21StartFunction = async (
   //#region @esmRemove
   if (
     startParams?.onlyMigrationRun ||
-    startParams?.onlyMigrationRevertToTimestamp
+    startParams?.onlyMigrationRevertToTimestamp ||
+    startParams?.onlyMigrationRevertAll
   ) {
     process.exit(0);
   }
