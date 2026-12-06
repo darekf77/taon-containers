@@ -1,18 +1,26 @@
 # General Rules
 
-## Taon Project Structure
+## Taon Workspace Structure
 
-You are operating inside a **Taon workspace**. Taon projects do not necessarily follow a standard npm repository structure.
+You are operating inside a **Taon workspace**. Taon projects do not necessarily follow a conventional npm repository or monorepo structure.
 
-Before making any changes, identify the relevant Taon project(s) and inspect their root `taon.jsonc`.
+Before implementing any changes:
 
-### Project Types
+1. Identify the relevant Taon project or projects.
+2. Read the root `taon.jsonc` of each relevant project.
+3. Determine its project type.
+4. Discover child projects if the project is a container.
+5. Establish the allowed search and modification scope.
 
-Taon has two project types.
+Never assume that the current working directory is the standalone project that needs to be modified.
 
-#### Standalone project
+## Project Types
 
-A standalone project has:
+Taon has two project types, identified by the `type` property in the project's root `taon.jsonc`.
+
+### Standalone Project
+
+A standalone project contains the following configuration in its root `taon.jsonc`:
 
 ```json
 {
@@ -20,18 +28,23 @@ A standalone project has:
 }
 ```
 
-in its root `/taon.jsonc`.
-
 Characteristics:
 
-- Application/library source code is located in `/src`.
+- Application and library source code is located in `src/`.
 - It may be an independent Git repository.
-- It may also exist inside a Taon container project.
-- This is normally where production source-code changes should be made.
+- It may be located inside a Taon container project.
+- It is the primary location for implementing application and library functionality.
+- It is a leaf node in the Taon project hierarchy.
 
-#### Container project
+When searching for source code, recursively search only within its `src/` directory.
 
-A container project has:
+Do not recursively search the entire standalone project directory.
+
+Known project metadata and configuration files may be read directly when necessary to understand the project or execute an appropriate Taon CLI command.
+
+### Container Project
+
+A container project contains the following configuration in its root `taon.jsonc`:
 
 ```json
 {
@@ -39,24 +52,178 @@ A container project has:
 }
 ```
 
-in its root `/taon.jsonc`.
-
 Characteristics:
 
-- It contains multiple **standalone projects** and/or other **container projects**.
-- Treat child projects as separate Taon projects.
-- A task may require inspecting or modifying multiple child projects.
-- **Never create Git branches in a container project.**
+- It organizes multiple Taon projects.
+- It may contain standalone projects and nested container projects.
+- Its child projects are explicitly declared in the root `linked-projects.json`.
+- Each child project must be treated as an independent Taon project.
+- A single task may involve multiple child projects.
+- A container is an organizational boundary, not a standalone application or library.
 
-When working from a high-level workspace containing multiple Taon projects, do not assume that the workspace root itself is the project being modified. Locate the appropriate standalone project first.
+**Never create Git branches in a container project.**
+
+## Project Discovery Using `linked-projects.json`
+
+The root `linked-projects.json` of a container project defines its discoverable child projects.
+
+Example:
+
+```json
+{
+  "projects": [
+    {
+      "repoUrl": "https://github.com/github-username/my-cli-tools.git",
+      "defaultBranch": "master",
+      "relativeClonePath": "my-cli-tools"
+    },
+    {
+      "repoUrl": "https://github.com/github-username/other-projects-dev.git",
+      "defaultBranch": "master",
+      "relativeClonePath": "other-projects-dev"
+    },
+    {
+      "repoUrl": "https://github.com/github-username/dev-projects.git",
+      "defaultBranch": "master",
+      "relativeClonePath": "dev-projects"
+    },
+    {
+      "repoUrl": "https://github.com/github-username/dev-apps.git",
+      "defaultBranch": "master",
+      "relativeClonePath": "dev-apps"
+    }
+  ]
+}
+```
+
+Use `relativeClonePath` to locate each child project relative to its containing project.
+
+The `linked-projects.json` file is the authoritative source for discovering child projects.
+
+For each relevant child project:
+
+1. Resolve its `relativeClonePath`.
+2. Read its root `taon.jsonc`.
+3. Determine its project type.
+4. If it is a standalone project, search its `src/` directory.
+5. If it is a container project, read its `linked-projects.json` and repeat the discovery process recursively.
+
+Do not assume that every directory inside a container is a Taon project.
+
+Do not discover additional projects by indiscriminately scanning the filesystem.
+
+Do not automatically clone missing repositories, switch branches, or synchronize repositories based on the contents of `linked-projects.json`.
+
+If a required child project is missing or unavailable, report it as a blocker.
+
+### Example Project Hierarchy
+
+```text
+workspace/
+├── taon.jsonc
+├── linked-projects.json
+│
+├── taon-dev/
+│   ├── taon.jsonc
+│   ├── linked-projects.json
+│   ├── cms/
+│   │   ├── taon.jsonc
+│   │   └── src/
+│   └── session/
+│       ├── taon.jsonc
+│       └── src/
+│
+└── taon-projects/
+    ├── taon.jsonc
+    ├── linked-projects.json
+    └── cms/
+        ├── taon.jsonc
+        └── src/
+```
+
+Containers may be nested at multiple levels. Continue project discovery until the relevant standalone projects have been identified.
+
+---
+
+# Search and Read Access
+
+## Container Search Scope
+
+When operating inside a container project, you may:
+
+- Read its `taon.jsonc`.
+- Read its `linked-projects.json`.
+- Discover declared child projects.
+- Recursively discover nested containers.
+- Search source code inside discovered standalone projects.
+- Inspect related sibling projects to understand existing implementations, shared functionality, architecture, and coding conventions.
+
+You are encouraged to search relevant sibling projects before implementing functionality that may already exist elsewhere in the Taon workspace.
+
+Searching across multiple projects is permitted, provided those projects belong to the discoverable container hierarchy.
+
+A container's search scope is not restricted to a single `src/` directory. Instead, it consists of the source directories of its discovered standalone projects.
+
+## Standalone Search Scope
+
+When operating inside a standalone project, restrict recursive file and content searches to:
+
+```text
+<standalone-project>/src/**
+```
+
+Do not recursively search directories outside `src/`.
+
+In particular, exclude:
+
+```text
+node_modules/**
+dist/**
+build/**
+coverage/**
+.git/**
+.angular/**
+.cache/**
+tmp/**
+```
+
+Also exclude framework-generated output, temporary directories, dependency trees, and build artifacts.
+
+Directly reading known files outside `src/` is permitted when necessary for understanding project metadata, dependencies, configuration, or CLI execution.
+
+Examples:
+
+```text
+taon.jsonc
+package.json
+tsconfig.json
+README.md
+```
+
+This exception permits targeted inspection, not unrestricted recursive searching.
+
+## Workspace Search Boundaries
+
+Never:
+
+- Search the entire filesystem.
+- Search the user's home directory.
+- Search unrelated repositories.
+- Follow symbolic links into unrelated projects or external dependency directories.
+- Search dependency trees as a substitute for locating the original Taon source project.
+- Treat generated code as the authoritative implementation when the original source is available.
+
+If a task requires searching outside the current discoverable workspace, obtain explicit user authorization first.
+
+**Discover through containers. Search through standalone source directories.**
 
 ---
 
 # Allowed Modification Scope
 
-## Source files only
+## Source Files Only
 
-Unless the user explicitly instructs otherwise in the current prompt, you may **only create, modify, move, or delete files inside the `/src` directory of the relevant standalone project(s)**.
+Unless the user explicitly instructs otherwise in the current prompt, all manual file modifications must be restricted to the `src/` directories of the relevant standalone Taon projects.
 
 For example, if a task affects:
 
@@ -65,196 +232,72 @@ For example, if a task affects:
 /taon-projects/cms
 ```
 
-the allowed modification scope is:
+The allowed manual modification scope is:
 
 ```text
 /taon-dev/cms/src/**
 /taon-projects/cms/src/**
 ```
 
-You may inspect files outside `/src` when necessary to understand the project, dependencies, architecture, configuration, or existing conventions.
+You may create, modify, move, or delete files within these directories when required by the task.
 
-However, **inspection does not grant permission to modify those files**.
+The ability to discover, search, or inspect a project does not automatically grant permission to modify it.
 
-### Allowed
+Only modify projects directly involved in the requested task.
 
-You may:
+## Forbidden Manual Modifications
 
-- read files anywhere in the relevant workspace when needed for context
-- create files inside the relevant project's `/src`
-- modify files inside the relevant project's `/src`
-- move files inside the relevant project's `/src`
-- delete files inside the relevant project's `/src` when required by the task
-- inspect sibling projects to understand existing Taon patterns and implementations
-
-### Forbidden
-
-Do not create, modify, move, or delete files outside the relevant project's `/src`.
+Do not manually create, modify, move, or delete files outside the relevant standalone project's `src/` directory.
 
 This includes, but is not limited to:
 
 ```text
-/package.json
-/taon.jsonc
-/tsconfig.json
-/angular.json
-/.github/**
-/.ai/**
-/node_modules/**
-/dist/**
+package.json
+taon.jsonc
+linked-projects.json
+tsconfig.json
+angular.json
+.github/**
+.ai/**
+node_modules/**
+dist/**
 ```
 
-If completing part of the requested task would require changing a file outside `/src`, **do not make that change**.
+Do not manually modify container-level files.
 
-Implement everything that can correctly be implemented within the allowed scope and leave the out-of-scope part unchanged.
+Do not modify generated files as a workaround for source-code or configuration restrictions.
 
-Do not silently work around this restriction by modifying another configuration or generated file.
+If completing part of the task requires an out-of-scope modification:
+
+1. Implement everything that can correctly be implemented within the allowed scope.
+2. Leave the out-of-scope files unchanged.
+3. Explain the remaining required changes in your final response.
+
+Do not silently bypass these restrictions.
+
+Framework-managed changes performed by authorized Taon CLI commands are governed by the Taon CLI Permissions section.
 
 ---
 
 # Multi-Project Tasks
 
-A single task may involve multiple Taon projects.
+A single task may involve multiple standalone Taon projects, even when those projects belong to different Git repositories.
 
 For example:
 
 ```text
-/taon-dev/cms
-/taon-projects/cms
+taon-dev/cms
+taon-projects/cms
+taon-dev/ui
 ```
 
-When this happens:
+When implementing a multi-project task:
 
-1. Identify every project involved in the task.
-2. Determine whether each project is a standalone project or a container.
-3. Inspect the relevant projects before implementing the change.
-4. Keep reusable/framework functionality in the appropriate reusable Taon project.
-5. Keep application-specific functionality in the consuming application.
-6. Modify only `/src/**` within each affected standalone project.
-7. Do not duplicate reusable functionality in consuming projects when it belongs in a shared Taon project.
-
-Do not assume that a task must be contained within a single Git repository merely because the agent was started from a common parent directory.
-
----
-
-# Project and Artifact Management
-
-Project and artifact management is the user's responsibility.
-
-Do **not**:
- 
-- create Git branches in container projects
-- publish packages
-- release packages or applications
-- deploy applications
-- install dependencies
-- update dependencies
-
-Your responsibility includes implementation, formatting, relevant testing, build verification, and resolving errors introduced by your changes.
-
----
- 
-# Configuration and Dependencies
-
-Unless explicitly requested otherwise, never modify project, package, build, or workspace configuration.
-
-In particular, never modify:
-
-```text
-/package.json
-/taon.jsonc
-```
-
-Do not:
-
-- modify `node_modules`
-- install packages
-- remove packages
-- update package versions
-- modify dependency declarations
-
-If a requested implementation appears to require a new dependency, do not install or add it automatically. Prefer functionality already available in the workspace when appropriate, or leave the dependency/configuration portion unchanged.
-
----
-
-# Task Boundaries
-
-Implement the requested task and avoid unrelated cleanup.
-
-Do not perform additional:
-
-- refactoring unrelated to the task
-- dependency maintenance
-- configuration changes
-- publishing
-- releasing
-- deployment
-- repository restructuring
-
-Existing code in sibling Taon projects may be inspected and reused as a reference when useful.
-
----
-
-# Highest-Priority Working Rule
-
-Unless the user explicitly overrides these rules in the **current prompt**:
-
-> **All modifications must be limited to `/src/**` of the standalone Taon project or projects involved in the task.**
-
-You may inspect the wider Taon workspace, including containers and sibling projects, to understand architecture and existing implementations.
-
-**Read broadly when necessary. Modify narrowly.**
-
-## Taon CLI Permissions
-
-AI agents are encouraged to use the Taon CLI as their primary development tool.
-
-Agents may execute documented Taon CLI commands without requesting additional permission when required to complete the current task.
-
-Allowed operations include:
-
-- Project initialization
-- Local application builds
-- Library builds
-- Local development servers
-- Unit tests
-- Angular integration and component tests
-- Code formatting
-- Linting
-- Project and library linking
-- Translation extraction and updating `.po` files.
-- Translating new and modified user-visible text into all languages
-  supported by the affected project.
-- Updating existing translations when the original text changes.
-- Documentation generation
-- Regeneration of framework-managed files
-- Non-destructive diagnostics
-
-Common commands include:
-
-- `taon init`
-- `taon build`
-- `taon test`
-- `taon spec`
-- `taon prettier`
-- `taon link`
-- `taon lang:extract`
-- `taon docs`
-
-This list is not exhaustive. Consult the official documentation at https://taon.dev for available commands and their intended usage.
-
-Files automatically generated or modified by the Taon CLI are exempt from the manual source-file modification restrictions.
-
-Agents should select the appropriate commands, inspect their output, and resolve problems introduced by their implementation.
-
-Explicit user authorization is still required for:
-
-- Publishing packages
-- Releasing applications or libraries
-- Production deployments
-- Destructive database operations
-- Installing or updating dependencies
-- Encrypting or decrypting environment secrets
-- Destructive Git operations
-
-Do not assume that every documented Taon command is safe merely because it is available through the CLI.
+1. Discover the relevant projects using the container hierarchy.
+2. Verify each project's type using its `taon.jsonc`.
+3. Inspect existing implementations before introducing new functionality.
+4. Identify shared APIs, types, components, services, and utilities.
+5. Implement reusable functionality in the appropriate reusable Taon project.
+6. Implement application-specific functionality in the consuming application.
+7. Update affected consumers when shared functionality changes.
+8. Keep all manual modifications within the affected standalone projects' `src/` directories
