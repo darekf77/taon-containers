@@ -40,7 +40,9 @@ export default {
     // console.log('REQUEST DONE!')
     // console.log({ overrideHost });
     // console.log({ env });
-    console.log('[WORKER] startFn START');
+    console.log(
+      `[WORKER] startFn START env.TAON_DEPLOYMENT_ID=${env.TAON_DEPLOYMENT_ID}`,
+    );
     await startFn({
       overrideExpressApp: app,
       overrideHost,
@@ -49,7 +51,9 @@ export default {
       onlyMigrationRevertAll: DISPLAY_MIGRATION_SQL_CODE_TYPE === 'down',
     });
 
-    console.log(`[WORKER] startFn DONE ${performance.now() - start}`);
+    console.log(
+      `[WORKER] startFn DONE ${performance.now() - start},  env.TAON_DEPLOYMENT_ID=${env.TAON_DEPLOYMENT_ID}`,
+    );
 
     // @ts-ignore
     var ContextsEndpointStorageInstance = // @ts-ignore
@@ -58,13 +62,17 @@ export default {
     const endpoints: EndpointContext[] =
       ContextsEndpointStorageInstance.arr || [];
 
-    console.log('[WORKER] controllers hooks START');
+    console.log(
+      `[WORKER] controllers hooks START  env.TAON_DEPLOYMENT_ID=${env.TAON_DEPLOYMENT_ID}`,
+    );
     await Promise.all(
       endpoints.map(c =>
         c.initControllersHook(ContextsEndpointStorageInstance),
       ),
     );
-    console.log(`[WORKER] controllers hooks DONE ${performance.now() - start}`);
+    console.log(
+      `[WORKER] controllers hooks DONE ${performance.now() - start}  env.TAON_DEPLOYMENT_ID=${env.TAON_DEPLOYMENT_ID}`,
+    );
     console.log(ContextsEndpointStorageInstance.SPECIAL_APP_READY_MESSAGE);
   }),
 };
