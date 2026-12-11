@@ -121,20 +121,32 @@ Follow the translation and file modification permissions defined in the General 
 
 ## Implementation Verification
 
-After making source-code changes:
+After completing source-code changes, perform the following verification steps in each affected standalone Taon project:
 
-- Format the affected code using the appropriate Taon CLI command.
-- Run the smallest relevant test or build that provides meaningful verification.
+1. Run `taon prettier` to format the source code.
+2. Run `taon lint` to check compliance with coding standards and Taon-specific rules.
+3. Run the smallest relevant test or build that provides meaningful verification.
+
+Requirements:
+
+- Always run `taon prettier` and `taon lint` from the root directory of each modified standalone project.
+- Do not substitute these commands with direct Prettier, ESLint, or other formatting and linting tools.
+- Do not run these commands from a container project root.
+- Resolve formatting, linting, compilation, and test errors introduced by your implementation.
+- Repeat the relevant verification commands after applying fixes.
 - Verify affected consuming projects when changing shared functionality or public APIs.
-- Resolve errors introduced by your implementation.
 - Distinguish pre-existing failures from newly introduced failures.
+- Review the final changes and avoid retaining unrelated formatting or automatic linting changes.
 - Verify that all manual modifications remain within the permitted source directories.
+
+Do not consider the implementation complete until the required verification steps have been performed or their blockers have been explicitly reported.
 
 Do not claim that a command, test, build, or runtime behavior has been successfully verified unless it was actually checked.
 
 Source-code inspection alone does not constitute successful runtime verification.
 
 Report any verification that could not be completed, including the reason.
+
 
 ## Working Principle
 
