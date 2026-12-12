@@ -1492,6 +1492,15 @@
       "@taon-dev/baseline": "~21.0.0",
 
       // @updateToContainerMajor
+      "@taon-dev/docs": "~21.0.0",
+
+      // @updateToContainerMajor
+      "@taon-dev/messenger": "~21.0.0",
+
+      // @updateToContainerMajor
+      "@@taon-dev/client-projects": "~21.0.0",
+
+      // @updateToContainerMajor
       "@taon-dev/analytics": "~21.0.0",
 
       // @updateToContainerMajor
