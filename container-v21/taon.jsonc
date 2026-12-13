@@ -1498,7 +1498,7 @@
       "@taon-dev/messenger": "~21.0.0",
 
       // @updateToContainerMajor
-      "@@taon-dev/client-projects": "~21.0.0",
+      "@taon-dev/client-projects": "~21.0.0",
 
       // @updateToContainerMajor
       "@taon-dev/analytics": "~21.0.0",
