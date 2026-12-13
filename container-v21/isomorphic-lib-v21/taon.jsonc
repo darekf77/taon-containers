@@ -32,6 +32,14 @@
       "releaseType": "manual-cloudflare",
       "taskName": "cloudflare",
     },
+    {
+      "artifactName": "angular-node-app",
+      "askUserBeforeFinalAction": false,
+      "envName": "cloudflare",
+      "envNumber": 1,
+      "releaseType": "manual-cloudflare",
+      "taskName": "cloudflare:prod",
+    },
   ],
 
   "generateTranslationsFor": ["en-US", "pl-PL"],
@@ -49,5 +57,5 @@
     "license": "UNLICENSED",
     "private": true,
     "scripts": {},
-  }
+  },
 }
