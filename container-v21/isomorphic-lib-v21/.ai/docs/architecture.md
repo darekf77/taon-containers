@@ -106,15 +106,20 @@ A project's supported targets depend on its configuration and dependencies. See 
 
 ## Build and run a standalone project
 
-The Taon framework README lists Node.js 22 or later as a prerequisite. From the standalone project root, start the library watch build in one terminal.
+The Taon framework README lists Node.js 22 or later as a prerequisite. From the standalone project root, start the watch build in one terminal.
 
 ```sh
-taon build:lib
-taon build:watch:lib
+taon build:watch
+```
+
+(or single pass)
+
+```sh
+taon build 
 ```
 
 Start the Node.js application in a second terminal (ng server).
-Taon watch build lib mode is needed when we want to see *ng serve* changes.
+Taon watch app and to see *ng serve* changes use command.
 
 ```sh
 taon app:normal
