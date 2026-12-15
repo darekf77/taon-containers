@@ -611,6 +611,7 @@
       //#endregion
 
       //#region MOBILE CAPACITOR
+      "@capacitor-community/stripe": "^9.0.2",
       "@capacitor-community/media": "^9.1.0",
       "@capacitor/action-sheet": "^9.0.2",
       "@capacitor/android": "^9.2.0",
@@ -650,6 +651,7 @@
       "@capacitor/toast": "^9.0.2",
       "@ionic/pwa-elements": "^3.4.0",
       "capacitor-secure-storage-plugin": "^0.13.0",
+      "capacitor-plugin-cdv-purchase": "^13.20.1",
       // "body-scroll-lock": "~3.1.5",
       // "fastclick": "^1.0.6",
       "vconsole": "^3.15.1",
