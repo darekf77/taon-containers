@@ -1,8 +1,20 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
+
+const devServerUrl = process.env.TAON_CAPACITOR_DEV_SERVER_URL;
+
 const config: CapacitorConfig = {
-  appId: 'com.domain.example.isomorphic-lib-v21',
-  appName: 'Isomorphic Lib v21',
+  ...(devServerUrl
+    ? {
+        server: {
+          url: devServerUrl,
+          cleartext: true,
+        },
+      }
+    : {}),
+
+  appId: 'com.domain.example.isomorphiclibv21',
+  appName: 'IsomorphicLibV21',
   webDir: '.taon/release-manual/mobile-dist',
 
   android: {

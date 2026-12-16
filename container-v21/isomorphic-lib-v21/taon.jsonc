@@ -40,6 +40,22 @@
       "releaseType": "manual-cloudflare",
       "taskName": "cloudflare:prod",
     },
+    {
+      "artifactName": "mobile-app",
+      "askUserBeforeFinalAction": false,
+      "envName": "prod",
+      "releaseType": "manual-taon",
+      "targetMobile": "android",
+      "taskName": "android",
+    },
+    {
+      "artifactName": "mobile-app",
+      "askUserBeforeFinalAction": false,
+      "envName": "prod",
+      "releaseType": "manual-taon",
+      "targetMobile": "ios",
+      "taskName": "ios",
+    },
   ],
 
   "generateTranslationsFor": ["en-US", "pl-PL"],

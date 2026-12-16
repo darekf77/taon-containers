@@ -5370,6 +5370,10 @@
           "type": "string",
           "description": "(STANDALONE) override npm name for build/relese"
         },
+        "overrideMobileAppName": {
+          "type": "string",
+          "description": "(STANDALONE) override mobile app name for build/release"
+        },
         "cloudFlareAccountSubdomain": {
           "type": "string",
           "description": "For taon-stripe-cloudflare-worker project types.\n\nExmaple: form this \"https://hamsterki-b4176.accountName.workers.dev\" cloudFlareAccountSubdomain === \"accountName\""
@@ -5377,6 +5381,14 @@
         "appId": {
           "type": "string",
           "description": "(STANDALONE) Application ID for standalone project. This is used to identify the application inside application stores,"
+        },
+        "skipStoringNativeFolderInRepo": {
+          "type": "boolean",
+          "description": "(STANDALONE) when true - ./native folder is not ignored in git"
+        },
+        "useMobileNativeCapacitor": {
+          "type": "boolean",
+          "description": "(STANDALONE) when true - mobile apps can be build and release"
         },
         "numberOfContexts": {
           "type": "number",
@@ -6501,6 +6513,10 @@
           "type": "string",
           "description": "IP address of taon instance where to release"
         },
+        "targetMobile": {
+          "$ref": "#/definitions/Models.MobileTarget",
+          "description": "target for"
+        },
         "taskName": {
           "type": "string",
           "description": "friendly name of item in auto release list configuration"
@@ -6565,6 +6581,13 @@
         "cloud-ci-static-pages",
         "manual-cloudflare",
         "cloud-ci-cloudflare"
+      ]
+    },
+    "Models.MobileTarget": {
+      "type": "string",
+      "enum": [
+        "ios",
+        "android"
       ]
     }
   }
