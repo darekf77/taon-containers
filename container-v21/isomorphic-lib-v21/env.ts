@@ -1,5 +1,5 @@
 import type { EnvOptions } from 'tnp/src';
-const env: Partial<EnvOptions> = {
+const env= {
   website: {
     domain: 'isomorphic-lib-v21.example.domain.com',
     title: 'Isomorphic Lib V 18',
@@ -14,5 +14,6 @@ const env: Partial<EnvOptions> = {
       }
      }
   },
-};
+  build: {}
+} satisfies Partial<EnvOptions>;
 export default env;

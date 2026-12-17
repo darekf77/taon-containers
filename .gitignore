@@ -28,10 +28,10 @@
 /**/dist*
 /**/tmp-*
 /**/tmp*
-/**/tsconfig*
 /AGENTS.md
 /angular.json
 /browser
+/capacitor.config.ts
 /chrome-profiler-events*.json
 /connect.lock
 /container-v16.worktrees
@@ -70,7 +70,6 @@
 /Thumbs.db
 /tmp-*
 /tmp*
-/tsconfig*
 /tslint.*
 /update-vscode-package-json.js
 /vitest-angular-resources.plugin.ts
