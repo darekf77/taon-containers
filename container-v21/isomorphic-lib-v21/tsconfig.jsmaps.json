@@ -3,8 +3,21 @@
   "compilerOptions": {
     "moduleResolution": "nodenext",
     "strictNullChecks": false,
-     "rootDir": "./src",
-     {{{ (ENV && ENV.pathsTsconfig) || '' }}}
+    "rootDir": "./src",
+    "paths": {
+      "@lib": [
+        "./src/lib"
+      ],
+      "@lib/*": [
+        "./src/lib/*"
+      ],
+      "isomorphic-lib-v21/src": [
+        "./src/lib"
+      ],
+      "isomorphic-lib-v21/src/*": [
+        "./src/lib/*"
+      ]
+    }
   },
   "include": [
     "src/**/*"
@@ -12,6 +25,6 @@
   "exclude": [
     "src/assets",
     "src/global-typings.d.ts",
-    "env.ts",
+    "env.ts"
   ]
 }
