@@ -10,6 +10,7 @@
     "src/**/*"
   ],
   "exclude": [
-    "src/assets"
+    "src/assets",
+    "env.ts"
   ]
 }
