@@ -70,7 +70,7 @@
       "@ionic/app-scripts": null,
       "ionic": null,
       "ionic-angular": null,
-      "ionicons": null,
+
       "@ngx-loading-bar/http": null,
       "babel-cli": null,
       "babel-loader": null,
@@ -651,6 +651,8 @@
       "@capacitor/text-zoom": "^9.0.2",
       "@capacitor/toast": "^9.0.2",
       "@ionic/pwa-elements": "^3.4.0",
+      "@ionic/angular": "^9.1.1",
+      "ionicons": "^8.1.1",
       // "capacitor-secure-storage-plugin": "^0.13.0",
       "capacitor-secure-storage-plugin": null,
       "capacitor-plugin-cdv-purchase": "^13.20.1",
