@@ -120,7 +120,12 @@ html {
   // overflow: hidden; // for ngx-scrollbar to work
 }
 
-// add padding to ios dynamic island
+// login dialog padding for camera bumps
+.taon-session-fullscreen-dialog {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+// add padding for camera bumps
 html {
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
