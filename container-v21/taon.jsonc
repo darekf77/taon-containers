@@ -611,44 +611,79 @@
       //#endregion
 
       //#region MOBILE CAPACITOR
-      "@capacitor-community/stripe": "^9.0.2",
-      "@capacitor-community/media": "^9.1.0",
-      "@capacitor/action-sheet": "^9.0.2",
       "@capacitor/android": "^9.2.0",
       "@capacitor/angular": "^2.0.3",
+      "@capacitor/ios": "^9.2.0",
+      "@capacitor/core": "^9.2.0",
+      "@capacitor/cli": "^9.2.0",
+
+      // @capacitorPlugin
+      "@capacitor-community/stripe": "^9.0.2",
+      // @capacitorPlugin
+      "@capacitor-community/media": "^9.1.0",
+      // @capacitorPlugin
+      "@capacitor/action-sheet": "^9.0.2",
+      // @capacitorPlugin
       "@capacitor/app": "^9.0.2",
+      // @capacitorPlugin
       "@capacitor/app-launcher": "^9.0.2",
       // "@capacitor/background-runner": "^4.1.0",
+      // @capacitorPlugin
       "@capacitor/background-runner": null,
+      // @capacitorPlugin
       "@capacitor/barcode-scanner": "^4.0.1",
+      // @capacitorPlugin
       "@capacitor/browser": "^9.0.2",
+      // @capacitorPlugin
       "@capacitor/camera": "^9.0.1",
-      "@capacitor/cli": "^9.2.0",
+      // @capacitorPlugin
       "@capacitor/clipboard": "^9.0.2",
-      "@capacitor/core": "^9.2.0",
+      // @capacitorPlugin
       "@capacitor/device": "^9.0.2",
+      // @capacitorPlugin
       "@capacitor/dialog": "^9.0.2",
+      // @capacitorPlugin
       "@capacitor/file-transfer": "^3.0.0",
+      // @capacitorPlugin
       "@capacitor/file-viewer": "^3.0.0",
+      // @capacitorPlugin
       "@capacitor/filesystem": "^9.0.0",
+      // @capacitorPlugin
       "@capacitor/geolocation": "^9.0.0",
+      // TODO add this when plugin will not crash android app
       "@capacitor/google-maps": "^9.0.1",
+      // @capacitorPlugin
       "@capacitor/haptics": "^9.0.0",
+      // @capacitorPlugin
       "@capacitor/inappbrowser": "^5.0.0",
-      "@capacitor/ios": "^9.2.0",
+
+      // @capacitorPlugin
       "@capacitor/keyboard": "^9.0.0",
+      // @capacitorPlugin
       "@capacitor/local-notifications": "^9.0.0",
+      // @capacitorPlugin
       "@capacitor/motion": "^9.0.2",
+      // @capacitorPlugin
       "@capacitor/network": "^9.0.2",
+      // @capacitorPlugin
       "@capacitor/preferences": "^9.0.2",
+      // @capacitorPlugin
       "@capacitor/privacy-screen": "^3.0.0",
+      // @capacitorPlugin
       "@capacitor/push-notifications": "^9.0.2",
+      // @capacitorPlugin
       "@capacitor/screen-orientation": "^9.0.2",
+      // @capacitorPlugin
       "@capacitor/screen-reader": "^9.0.2",
+      // @capacitorPlugin
       "@capacitor/share": "^9.0.2",
+      // @capacitorPlugin
       "@capacitor/splash-screen": "^9.0.2",
+      // @capacitorPlugin
       "@capacitor/status-bar": "^9.0.2",
+      // @capacitorPlugin
       "@capacitor/text-zoom": "^9.0.2",
+      // @capacitorPlugin
       "@capacitor/toast": "^9.0.2",
       "@ionic/pwa-elements": "^3.4.0",
       "@ionic/angular": "^9.1.1",
@@ -1429,7 +1464,7 @@
       "vpn-split": "~21.0.0",
 
       // @updateToContainerMajor
-      "node-cli-tester":  "~21.0.0",
+      "node-cli-tester": "~21.0.0",
 
       // @updateToContainerMajor
       "static-columns": "~21.0.0",
