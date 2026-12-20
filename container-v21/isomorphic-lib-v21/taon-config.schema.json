@@ -6517,6 +6517,9 @@
           "type": "boolean",
           "description": "Install locally after relase\n- vscode plugin installl with code or codium\n- cli tool installed(linked) to system\n- ios installed to device\n- android installed to device"
         },
+        "skipTagGitPush": {
+          "type": "boolean"
+        },
         "targetMobile": {
           "$ref": "#/definitions/Models.MobileTarget",
           "description": "target for"
