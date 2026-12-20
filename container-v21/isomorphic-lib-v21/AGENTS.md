@@ -68,6 +68,7 @@ Read the references relevant to the current task.
 - [Building-block references](.ai/docs/taon-building-blocks/)
 - [Coding rules](.ai/rules/)
 - [Testing](.ai/rules/testing.md)
+- [Assets](.ai/docs/assets.md)
 - [Canonical examples](.ai/examples/)
 - [Official Taon documentation](https://taon.dev)
 - [Taon CLI command reference](https://github.com/darekf77/tnp/blob/master/docs/COMMANDS.md)
