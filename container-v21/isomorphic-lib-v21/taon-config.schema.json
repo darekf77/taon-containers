@@ -6513,6 +6513,10 @@
           "type": "string",
           "description": "IP address of taon instance where to release"
         },
+        "installLocally": {
+          "type": "boolean",
+          "description": "Install locally after relase\n- vscode plugin installl with code or codium\n- cli tool installed(linked) to system\n- ios installed to device\n- android installed to device"
+        },
         "targetMobile": {
           "$ref": "#/definitions/Models.MobileTarget",
           "description": "target for"
