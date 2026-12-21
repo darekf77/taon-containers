@@ -1,6 +1,6 @@
 # Taon Migrations
 
-Taon provides a database migration system built on top of **TypeORM**, supporting both traditional **Node.js backends** and **WebSQL browser backends** .
+Taon provides a database migration system built on top of **TypeORM**, supporting **Node.js backends**, **WebSQL browser backends**, and **Cloudflare Workers with D1**.
 
 Migration classes are generated automatically, can be shared between Taon projects, and can be versioned in Git alongside application code.
 
@@ -11,28 +11,20 @@ Migrations can be executed locally or integrated into CI/CD workflows to keep da
 The typical migration workflow is:
 
 ```text
-                  DATABASE SCHEMA CHANGE
-                            │
-                            ▼
-                    CREATE MIGRATION
-                            │
-                            ▼
-                    IMPLEMENT up()
-                    IMPLEMENT down()
-                            │
-                            ▼
-                     REVIEW & ENABLE
-                            │
-                            ▼
-                     RUN MIGRATIONS
-                            │
-                ┌───────────┴───────────┐
-                │                       │
-                ▼                       ▼
-          NODE.JS BACKEND          WEBSQL BACKEND
-                │                       │
-                ▼                       ▼
-           SQL DATABASE          BROWSER DATABASE
+Database schema change
+        ↓
+Create migration
+        ↓
+Implement up() and down() using explicit SQL
+        ↓
+Review and enable
+        ↓
+Collect ordered SQL statements
+        ↓
+Execute against the target database
+        ├── Node.js backend
+        ├── WebSQL browser backend
+        └── Cloudflare Workers / D1
 ```
 
 Taon manages migration discovery and execution through its context system.
@@ -102,94 +94,139 @@ isReadyToRun(): boolean {
 }
 ```
 
-After implementing and reviewing the migration, enable it:
-
-```ts
-isReadyToRun(): boolean {
-  return true;
-}
-```
+After implementing and reviewing the migration, remove the generated `isReadyToRun()` override to enable it, as instructed in the generated template.
 
 This prevents incomplete migration classes from being executed accidentally.
 
 ## 4. Writing Migrations
 
-Taon migrations extend `TaonBaseMigration` and use TypeORM's `QueryRunner` API.
+Taon migrations extend `TaonBaseMigration` and follow a mandatory **SQL-only migration contract** across all supported execution environments.
 
-Each migration implements two methods:
+- `up()` applies database changes.
+- `down()` reverses database changes where possible.
 
-- `up()` — applies the database changes.
-- `down()` — reverses the changes when the migration is reverted.
+Both methods receive `Pick<QueryRunner, 'query'>`. Only `queryRunner.query()` may be used to perform database operations. TypeORM schema manipulation methods are no longer supported in Taon migrations.
 
-Use TypeORM's `QueryRunner` methods for schema operations such as creating tables, adding columns, and modifying indexes.
+### Why explicit SQL is mandatory
 
-Raw SQL can be used when the TypeORM API does not support a required operation.
+Taon collects the ordered SQL statements before executing them against the target database. In particular, Cloudflare D1 migrations may be collected without access to the actual database. Every query must therefore be discoverable during collection, in exactly the order in which it will execute.
 
-### Example Migration
+### Mandatory rules for developers and AI coding agents
+
+1. Write every schema and data change as explicit SQL.
+2. Use sequential, awaited `queryRunner.query()` calls, preferably one SQL statement per call.
+3. Do not use TypeScript or JavaScript conditions, ternary expressions, loops, early returns, or exception handling to control which queries are collected.
+4. Do not use `hasTable()`, `hasColumn()`, `createTable()`, `addColumn()`, `dropColumn()`, or other TypeORM schema manipulation or introspection methods.
+5. Do not inject repositories, use entity managers, or perform database operations outside `queryRunner.query()`.
+6. Do not inspect query results to construct or select subsequent queries. Do not depend on external services, runtime database state, random values, or environment-dependent SQL generation.
+7. Use literal SQL or deterministic template literals with stable identifiers, such as names obtained from `ClassHelpers.getName()`.
+8. Apply these rules equally to `up()` and `down()`.
+
+These are requirements, not optional best practices. AI coding agents must not generate legacy TypeORM migration patterns.
+
+### Example migration
 
 ```ts
 @TaonMigration({
   className: 'MainContext_1735315075962_firstMigration',
 })
-export class MainContext_1735315075962_firstMigration extends TaonBaseMigration {
-  anyTaonRepository = this.inject(AnyTaonRepository);
+export class MainContext_1735315075962_firstMigration
+  extends TaonBaseMigration {
 
-  isReadyToRun(): boolean {
-    return true;
+  // Remove this method after implementing and reviewing the migration.
+  public isReadyToRun(): boolean {
+    return false;
   }
 
-  async up(queryRunner: QueryRunner): Promise<void> {
-    await queryRunner.addColumn(
-      'users',
-      new TableColumn({
-        name: 'displayName',
-        type: 'varchar',
-        isNullable: true,
-      }),
-    );
+  async up(queryRunner: Pick<QueryRunner, 'query'>): Promise<void> {
+    await queryRunner.query(`
+      ALTER TABLE "users" ADD COLUMN "displayName" TEXT;
+    `);
+
+    await queryRunner.query(`
+      CREATE INDEX IF NOT EXISTS "idx_users_displayName"
+      ON "users" ("displayName");
+    `);
   }
 
-  async down(queryRunner: QueryRunner): Promise<void> {
-    await queryRunner.dropColumn('users', 'displayName');
+  async down(queryRunner: Pick<QueryRunner, 'query'>): Promise<void> {
+    await queryRunner.query(`
+      DROP INDEX IF EXISTS "idx_users_displayName";
+    `);
+
+    await queryRunner.query(`
+      ALTER TABLE "users" DROP COLUMN "displayName";
+    `);
   }
 }
 ```
 
-### Injecting Taon Repositories
+### Resolving class names with ClassHelpers
 
-Migrations can access Taon repositories using `this.inject()`.
+Use `ClassHelpers.getName()` to obtain the unique Taon class name from a class constructor or an instance.
 
 ```ts
-userRepository = this.inject(UserRepository);
+import { ClassHelpers } from 'taon/src';
+
+const className = ClassHelpers.getName(UserEntity);
+// An existing instance is also supported:
+// ClassHelpers.getName(userEntityInstance);
 ```
 
-This can be useful for data transformations requiring application-level logic.
+When an entity's database table name matches its Taon class name, this helper can be used to build SQL queries deterministically:
 
-For schema changes, prefer working directly with `QueryRunner` to keep the migration explicit and predictable.
+```ts
+async up(queryRunner: Pick<QueryRunner, 'query'>): Promise<void> {
+  const tableName = ClassHelpers.getName(UserEntity);
 
-### Transactions
+  await queryRunner.query(`
+    ALTER TABLE "${tableName}" ADD COLUMN "avatar" TEXT;
+  `);
+}
 
-Generated migration templates include transaction handling.
+async down(queryRunner: Pick<QueryRunner, 'query'>): Promise<void> {
+  const tableName = ClassHelpers.getName(UserEntity);
 
-Preserve the generated transaction behavior when modifying migration code:
-
-```text
-BEGIN TRANSACTION
-        │
-        ▼
-   EXECUTE up()
-        │
-    ┌───┴───┐
-    │       │
- SUCCESS   ERROR
-    │       │
-    ▼       ▼
- COMMIT   ROLLBACK
+  await queryRunner.query(`
+    ALTER TABLE "${tableName}" DROP COLUMN "avatar";
+  `);
+}
 ```
 
-Database engines may differ in their support for transactional schema changes. Always test migrations against the target database.
+`UserEntity` represents an existing imported entity class in your project. The helper resolves a class name, not arbitrary database metadata. If the entity uses a custom table name, use the actual table name instead. Keep historical migration identifiers stable: renaming an entity must not silently change the SQL of an existing migration. Use trusted, valid SQL identifiers; escape embedded double quotes if applicable.
+
+### SQL conditions are allowed
+
+The restriction applies to TypeScript/JavaScript control flow, not SQL expressions. The database may evaluate conditions at execution time using `WHERE`, `CASE WHEN`, `EXISTS`, `NOT EXISTS`, `ON CONFLICT`, and supported conditional DDL syntax.
+
+```ts
+await queryRunner.query(`
+  UPDATE "users"
+  SET "displayName" = 'Anonymous'
+  WHERE "displayName" IS NULL;
+`);
+```
+
+All SQL statements must still be collected regardless of the database state.
+
+### Idempotency and SQLite limitations
+
+Prefer idempotent statements where supported, such as `CREATE TABLE IF NOT EXISTS`, `CREATE INDEX IF NOT EXISTS`, `DROP TABLE IF EXISTS`, and `DROP INDEX IF EXISTS`. Individual statements are not required to be idempotent.
+
+SQLite and Cloudflare D1 do not support `ALTER TABLE ADD COLUMN IF NOT EXISTS` or `ALTER TABLE DROP COLUMN IF EXISTS`. Use valid unconditional statements and rely on Taon's migration tracking to avoid rerunning completed migrations. Do not introduce JavaScript conditions to compensate for unsupported SQL syntax.
+
+Complex schema changes may require creating a replacement table, copying data, dropping the old table, and renaming the replacement. Preserve constraints, indexes, triggers, and foreign-key relationships as appropriate. Test the full sequence against the target database engine and version.
+
+### Transactions and execution safety
+
+Transaction handling belongs to Taon's migration execution layer, not individual migration methods. Do not add manual transaction commands to migration SQL unless explicitly supported by the target execution mechanism.
+
+Atomic execution and migration tracking are important because not all SQL statements can safely be executed twice. A failed or partially applied migration must not be blindly retried. Review the database state and migration history before recovery.
+
+A `down()` method can reverse schema changes, but cannot necessarily restore deleted data. Review destructive operations and back up important data before production execution or rollback.
 
 ## 5. Running Migrations
+
 (Usually you don't need to do that since `taon release` command includes migration run for every new release/deploy )
 
 Execute pending migrations across all detected contexts:
@@ -205,7 +242,6 @@ taon mr
 ```
 
 Unlike starting the full application, this command initializes the necessary application contexts, executes migrations, and then exits.
-
 
 ## 6. Reverting Migrations
 
@@ -243,7 +279,9 @@ export enum DBRecreateMode {
   PRESERVE_DATA__RUN_MIGRATIONS = 'PRESERVE_DATA__RUN_MIGRATIONS',
 }
 ```
+
 (**Websql mode**) by default run DROP_DB__RUN_MIGRATIONS and 
+
 you can change it to PRESERVE_DATA__RUN_MIGRATIONS inside '@taon-dev/sudo'  package backoffice.
 
 The enum is available from the `taon/src` package.
@@ -262,8 +300,11 @@ The enum is available from the `taon/src` package.
 It is useful when:
 
 - Working on early database schemas.
+
 - Testing entities without preserving existing data.
+
 - Frequently changing database structures.
+
 - Recreating a clean development environment.
 
 However, **this mode deletes existing database data**.
@@ -331,7 +372,7 @@ The Sudo backoffice can be used to create, export, and restore database snapshot
 | Feature | Schema migrations | Raw migrations / snapshots |
 |---|---|---|
 | Main purpose | Evolve database structure | Save and restore database contents |
-| Implementation | TypeORM migration classes | Sudo backoffice |
+| Implementation | SQL-only Taon migration classes | Sudo backoffice |
 | Version control | Migration source files | Exported snapshot files |
 | Typical use | Production schema evolution | Development data restoration |
 | Reversible | Through `down()` when implemented | Through restoring a suitable snapshot |
@@ -405,9 +446,9 @@ taon m
 
 3. **Implement both `up()` and `down()`.** Reversible migrations make development and recovery easier, although some data changes cannot be fully reversed.
 
-4. **Prefer TypeORM's `QueryRunner` API.** Use raw SQL when necessary and account for database-specific behavior.
+4. **Use explicit SQL exclusively.** Follow the SQL-only migration contract in both `up()` and `down()`.
 
-5. **Test migrations in both Node.js and WebSQL when targeting both runtimes.** Shared migration classes do not guarantee identical database engine behavior.
+5. **Test migrations against every target runtime.** Node.js, WebSQL and Cloudflare D1 may differ in supported SQL syntax and transaction behavior.
 
 6. **Use persistent database mode when data matters.** Avoid destructive database recreation outside disposable development environments.
 
@@ -419,8 +460,8 @@ taon m
 
 ## Summary
 
-Taon migrations provide a unified way to manage database evolution across Node.js and browser-based WebSQL applications.
+Taon migrations provide a unified way to manage database evolution across Node.js, browser-based WebSQL, and Cloudflare D1 applications.
 
 The migration system integrates with Taon's context architecture, supports reusable migration classes, and can participate in automated build and deployment workflows.
 
-**One migration architecture. Multiple execution environments. Consistent database evolution.**
+**One migration architecture. Explicit SQL. Multiple execution environments. Consistent database evolution.**
