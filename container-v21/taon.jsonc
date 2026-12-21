@@ -616,6 +616,7 @@
       "@capacitor/ios": "^9.2.0",
       "@capacitor/core": "^9.2.0",
       "@capacitor/cli": "^9.2.0",
+      "@capacitor/assets": "^4.0.0",
 
       // @capacitorPlugin
       "@capacitor-community/stripe": "^9.0.2",
