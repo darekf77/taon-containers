@@ -4,6 +4,7 @@
 /coverage
 /e2e
 /docs
+/native
 /node_modules
 *.md
 **/*.md
@@ -32,3 +33,4 @@ taon-config-container.schema.json
 /module
 /www
 
+      
