@@ -2,6 +2,10 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const devServerUrl = process.env.TAON_CAPACITOR_DEV_SERVER_URL;
 
+const installLocally = process.env.TAON_CAPACITOR_INSTALL_LOCALLY === 'true';
+
+const enableDebugging = !!devServerUrl || installLocally;
+
 const config: CapacitorConfig = {
   ...(devServerUrl
     ? {
@@ -18,6 +22,8 @@ const config: CapacitorConfig = {
 
   includePlugins: [],
 
+  loggingBehavior: enableDebugging ? 'production' : 'none',
+
   plugins: {
     CapacitorHttp: {
       enabled: !devServerUrl,
@@ -26,10 +32,12 @@ const config: CapacitorConfig = {
 
   android: {
     path: 'native/android',
+    webContentsDebuggingEnabled: enableDebugging,
   },
 
   ios: {
     path: 'native/ios',
+    webContentsDebuggingEnabled: enableDebugging,
   },
 };
 
