@@ -619,6 +619,8 @@
       "@capacitor/assets": "^4.0.0",
 
       // @capacitorPlugin
+      "@capgo/capacitor-social-login": "^9.0.3",
+      // @capacitorPlugin
       "@capacitor-community/stripe": "^9.0.2",
       // @capacitorPlugin
       "@capacitor-community/media": "^9.1.0",
