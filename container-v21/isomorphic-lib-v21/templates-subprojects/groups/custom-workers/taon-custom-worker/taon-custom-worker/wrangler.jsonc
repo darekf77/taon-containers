@@ -33,7 +33,13 @@
   "version_metadata": {
     "binding": "CF_VERSION_METADATA",
   },
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": [
+    "nodejs_compat",
+    // Preserve legacy cross-request promise resolution.
+    // Taon shares asynchronous application initialization
+    // between concurrent requests within a Worker isolate.
+    "no_handle_cross_request_promise_resolution",
+  ],
   // "build": {
   //   "command": "npm-run bun run build.prod.js",
   // },
