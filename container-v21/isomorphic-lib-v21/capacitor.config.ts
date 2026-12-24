@@ -20,6 +20,12 @@ const config: CapacitorConfig = {
   appName: 'IsomorphicLibV21',
   webDir: '.taon/release-manual/mobile-dist',
 
+  // server: { DOES NOT WORK
+  //   // fake real domain on device
+  //   hostname: '',
+  //   androidScheme: 'https',
+  // },
+
   includePlugins: [],
 
   loggingBehavior: enableDebugging ? 'production' : 'none',

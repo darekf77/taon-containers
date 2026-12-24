@@ -22,8 +22,25 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
-    buildTypes {
+    signingConfigs {
         release {
+            storeFile file(System.getenv("ANDROID_KEYSTORE_PATH"))
+            storePassword System.getenv("ANDROID_RELEASE_KEYSTORE_PASSWORD")
+            keyAlias System.getenv("ANDROID_RELEASE_KEYSTORE_ALIAS")
+            keyPassword System.getenv("ANDROID_RELEASE_KEYSTORE_ALIAS_PASSWORD")
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.release
+            debuggable true
+            minifyEnabled false
+        }
+
+        release {
+            signingConfig signingConfigs.release
+            debuggable false
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
