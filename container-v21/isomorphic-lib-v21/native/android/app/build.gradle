@@ -10,36 +10,28 @@ def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 android {
     namespace = "com.domain.example.isomorphiclibv21"
     compileSdk = rootProject.ext.compileSdkVersion
+
     defaultConfig {
         applicationId "com.domain.example.isomorphiclibv21"
         minSdkVersion rootProject.ext.minSdkVersion
         versionCode 1
         versionName "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
         aaptOptions {
-             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
-             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
-    signingConfigs {
-        release {
-            storeFile file(System.getenv("ANDROID_KEYSTORE_PATH"))
-            storePassword System.getenv("ANDROID_RELEASE_KEYSTORE_PASSWORD")
-            keyAlias System.getenv("ANDROID_RELEASE_KEYSTORE_ALIAS")
-            keyPassword System.getenv("ANDROID_RELEASE_KEYSTORE_ALIAS_PASSWORD")
-        }
-    }
 
+    // Release signing is injected dynamically by Taon
+    // through taon-release.init.gradle.
     buildTypes {
         debug {
-            signingConfig signingConfigs.release
             debuggable true
             minifyEnabled false
         }
 
         release {
-            signingConfig signingConfigs.release
             debuggable false
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
