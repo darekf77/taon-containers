@@ -63,6 +63,7 @@ import {
   TaonMigration,
   TaonBaseMigration,
   TaonContext,
+  ContextsEndpointStorage,
 } from 'taon/src';
 import { TaonAdminService, TaonAdmin } from 'taon/src'; // @browser
 import { TaonStor } from 'taon-storage/src';
@@ -542,6 +543,16 @@ export const IsomorphicLibV21StartFunction = async (
   for (const activeContext of activeContextsForApp) {
     await activeContext.initialize(startParams);
   }
+  //#endregion
+
+  //#region @browser
+  const ContextsEndpointStorageInstance = ContextsEndpointStorage.Instance;
+
+  const endpoints = ContextsEndpointStorageInstance.arr || [];
+  await Promise.all(
+    endpoints.map(c => c.initControllersHook(ContextsEndpointStorageInstance)),
+  );
+  console.log(ContextsEndpointStorageInstance.SPECIAL_APP_READY_MESSAGE);
   //#endregion
 
   //#region @backend
