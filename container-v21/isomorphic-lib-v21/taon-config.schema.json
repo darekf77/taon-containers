@@ -5378,6 +5378,17 @@
           "type": "string",
           "description": "For taon-stripe-cloudflare-worker project types.\n\nExmaple: form this \"https://hamsterki-b4176.accountName.workers.dev\" cloudFlareAccountSubdomain === \"accountName\""
         },
+        "appleDeveloperTeamId": {
+          "type": "string",
+          "description": "Required for releasing iOS app"
+        },
+        "includeOnlyCapacitorPlugins": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "if defined => only these plugins will be included for mobile build"
+        },
         "appId": {
           "type": "string",
           "description": "(STANDALONE) Application ID for standalone project. This is used to identify the application inside application stores,"
@@ -6521,7 +6532,7 @@
           "type": "boolean"
         },
         "targetMobile": {
-          "$ref": "#/definitions/Models.MobileTarget",
+          "$ref": "#/definitions/MobileTarget",
           "description": "target for"
         },
         "taskName": {
@@ -6590,7 +6601,7 @@
         "cloud-ci-cloudflare"
       ]
     },
-    "Models.MobileTarget": {
+    "MobileTarget": {
       "type": "string",
       "enum": [
         "ios",
