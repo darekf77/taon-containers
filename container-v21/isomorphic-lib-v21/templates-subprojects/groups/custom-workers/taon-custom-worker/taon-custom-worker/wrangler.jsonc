@@ -43,6 +43,11 @@
   // "build": {
   //   "command": "npm-run bun run build.prod.js",
   // },
+  "send_email": [
+    {
+      "name": "TAON_EMAIL"
+    }
+  ],
 
   "assets": {
     "directory": "./browser",
