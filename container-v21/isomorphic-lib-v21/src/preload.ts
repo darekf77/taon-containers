@@ -1,4 +1,5 @@
 //#region @backend
+// THIS FILE IS GENERATED. DO NOT MODIFY.
 import { contextBridge, ipcRenderer } from 'electron';
 
 const validateChannel = (channel: string): string => {
@@ -48,4 +49,5 @@ contextBridge.exposeInMainWorld('electron', {
     },
   },
 });
+// THIS FILE IS GENERATED. DO NOT MODIFY.
 //#endregion
