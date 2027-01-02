@@ -37,10 +37,20 @@ export class User extends TaonBaseAbstractEntity {
 ## Inject an entity repository
 
 Use `this.injectRepo()` in your Taon context to get the repository for an entity. Pass the entity class so Taon can resolve the corresponding repository.
+This way you can inject abstract entities quickly as repositories.
 
 ```ts
 private readonly userRepository = this.injectRepo(User);
 ```
+## TypeORM entity relationships
+
+- Always use `Relation<T>` for properties decorated with `@OneToOne`, `@OneToMany`, `@ManyToOne`, or `@ManyToMany`.
+- Import `Relation` as a type from `taon-typeorm/src`.
+- Use `Relation<Entity[]>` for collection relationships.
+- Never replace entity relationship types with `any`, `unknown`, or `object` to resolve runtime initialization errors.
+- Preserve lazy entity references in relationship decorators.
+- Do not reorder entity classes or disable `emitDecoratorMetadata` to work around circular relationship metadata errors.
+- Fix the underlying cause of an error rather than suppressing type safety.
 
 ## Keep entities compatible with SQLite
 
