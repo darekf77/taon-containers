@@ -22,39 +22,39 @@ export default {
   "tags": [
     {
       "gettextString": "Example users from backend API:",
-      "lineNumber": 220
+      "lineNumber": 221
     },
     {
       "gettextString": "Example hello world from backend API:",
-      "lineNumber": 202
-    },
-    {
-      "gettextString": "Basic app info",
-      "lineNumber": 168
-    },
-    {
-      "gettextString": "Name",
-      "lineNumber": 169
-    },
-    {
-      "gettextString": "Angular version:",
-      "lineNumber": 170
-    },
-    {
-      "gettextString": "Taon backend:",
-      "lineNumber": 171
-    },
-    {
-      "gettextString": "Add new example user with random name",
-      "lineNumber": 195
-    },
-    {
-      "gettextString": "hello world from backend:",
       "lineNumber": 203
     },
     {
+      "gettextString": "Basic app info",
+      "lineNumber": 169
+    },
+    {
+      "gettextString": "Name",
+      "lineNumber": 170
+    },
+    {
+      "gettextString": "Angular version:",
+      "lineNumber": 171
+    },
+    {
+      "gettextString": "Taon backend:",
+      "lineNumber": 172
+    },
+    {
+      "gettextString": "Add new example user with random name",
+      "lineNumber": 196
+    },
+    {
+      "gettextString": "hello world from backend:",
+      "lineNumber": 204
+    },
+    {
       "gettextString": "Copyright",
-      "lineNumber": 211
+      "lineNumber": 212
     }
   ]
 };

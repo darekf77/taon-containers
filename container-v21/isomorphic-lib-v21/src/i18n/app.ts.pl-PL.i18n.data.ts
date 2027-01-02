@@ -22,47 +22,47 @@ export default {
   "tags": [
     {
       "gettextString": "Example users from backend API:",
-      "lineNumber": 220,
+      "lineNumber": 221,
       "translation": "Przykładowi użytkownicy z serwera API"
     },
     {
       "gettextString": "Example hello world from backend API:",
-      "lineNumber": 202,
+      "lineNumber": 203,
       "translation": "Przykładowe witaj świecie z server-a API"
     },
     {
       "gettextString": "Basic app info",
-      "lineNumber": 168,
+      "lineNumber": 169,
       "translation": "Podstawowe informacje o aplikacji"
     },
     {
       "gettextString": "Name",
-      "lineNumber": 169,
+      "lineNumber": 170,
       "translation": "Nazwa"
     },
     {
       "gettextString": "Angular version:",
-      "lineNumber": 170,
+      "lineNumber": 171,
       "translation": "Wersja Angulara:"
     },
     {
       "gettextString": "Taon backend:",
-      "lineNumber": 171,
+      "lineNumber": 172,
       "translation": "Taon server:"
     },
     {
       "gettextString": "Add new example user with random name",
-      "lineNumber": 195,
+      "lineNumber": 196,
       "translation": "Dodaj nowego przykładowego użytkownika z losowym imieniem"
     },
     {
       "gettextString": "hello world from backend:",
-      "lineNumber": 203,
+      "lineNumber": 204,
       "translation": "witaj świecie z servera:"
     },
     {
       "gettextString": "Copyright",
-      "lineNumber": 211,
+      "lineNumber": 212,
       "translation": "Wszelkie prawa zastrzeżone"
     }
   ]
