@@ -1,6 +1,7 @@
 //#region @notForNpm
 import { app, BrowserWindow, screen } from 'electron';
-import { path, fse } from 'tnp-core/src';
+import { TAON_LOCAL_DEV_STRING } from 'taon/src';
+import { path, fse, GlobalStorage } from 'tnp-core/src';
 
 import start from './app';
 import { FRONTEND_HOST_URL_ELECTRON } from './app.hosts';
@@ -9,6 +10,8 @@ import { ENV_ELECTRON_APP_BUILD_ELECTRON_SHOW_DEV_TOOLS } from './lib/env/env.el
 let win: BrowserWindow | null = null;
 const args = process.argv.slice(1);
 const serve = args.some(val => val === '--serve');
+const TAON_LOCAL_DEV = args.some(val => val === '--TAON_LOCAL_DEV');
+GlobalStorage.set(TAON_LOCAL_DEV_STRING, TAON_LOCAL_DEV);
 
 function createWindow(): BrowserWindow {
   const size = screen.getPrimaryDisplay().workAreaSize;

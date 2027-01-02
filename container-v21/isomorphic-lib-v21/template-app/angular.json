@@ -12,18 +12,24 @@
           "builder": "@angular/build:application",
           "configurations": {
             "development": {
-              "aot": false,
-              "extractLicenses": true,
+              "aot": true,
+              "extractLicenses": false,
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
                   "with": "src/environments/environment.dev.ts"
                 }
               ],
-              "namedChunks": false,
+              "namedChunks": true,
               "optimization": false,
               "outputHashing": "none",
-              "sourceMap": true
+              "sourceMap": {
+                "scripts": true,
+                "styles": true,
+                "vendor": true,
+                "hidden": false,
+                "sourcesContent": true
+              }
             },
             "production": {
               "aot": true,
@@ -40,18 +46,24 @@
               "sourceMap": false
             },
             "development-static": {
-              "aot": false,
-              "extractLicenses": true,
+              "aot": true,
+              "extractLicenses": false,
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
                   "with": "src/environments/environment.dev.ts"
                 }
               ],
-              "namedChunks": false,
+              "namedChunks": true,
               "optimization": false,
               "outputHashing": "none",
-              "sourceMap": true
+              "sourceMap": {
+                "scripts": true,
+                "styles": true,
+                "vendor": true,
+                "hidden": false,
+                "sourcesContent": true
+              }
             },
             "production-static": {
               "aot": true,
@@ -154,9 +166,18 @@
               "ssr": {
                 "entry": "src/server.ts"
               },
+              "aot": true,
               "extractLicenses": false,
+              "namedChunks": true,
               "optimization": false,
-              "sourceMap": true
+              "outputHashing": "none",
+              "sourceMap": {
+                "scripts": true,
+                "styles": true,
+                "vendor": true,
+                "hidden": false,
+                "sourcesContent": true
+              }
             },
             "production": {
               "server": "src/main.server.ts",
@@ -170,13 +191,27 @@
                   "with": "src/environments/environment.prod.ts"
                 }
               ],
+              "aot": true,
+              "extractLicenses": true,
+              "namedChunks": false,
+              "optimization": true,
               "outputHashing": "all",
+              "sourceMap": false,
               "serviceWorker": "ngsw-config.json"
             },
             "development-static": {
+              "aot": true,
               "extractLicenses": false,
+              "namedChunks": true,
               "optimization": false,
-              "sourceMap": true,
+              "outputHashing": "none",
+              "sourceMap": {
+                "scripts": true,
+                "styles": true,
+                "vendor": true,
+                "hidden": false,
+                "sourcesContent": true
+              },
               "outputMode": "static"
             },
             "production-static": {
@@ -187,7 +222,12 @@
                   "with": "src/environments/environment.prod.ts"
                 }
               ],
+              "aot": true,
+              "extractLicenses": true,
+              "namedChunks": false,
+              "optimization": true,
               "outputHashing": "all",
+              "sourceMap": false,
               "serviceWorker": "ngsw-config.json",
               "outputMode": "static"
             }
@@ -256,9 +296,7 @@
             }
           },
           "options": {
-            "devServerTarget": "app16:serve",
-            "headless": false,
-            "watch": true
+            "devServerTarget": "app16:serve"
           }
         },
         "serve": {
